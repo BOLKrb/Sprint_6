@@ -140,16 +140,21 @@ public class OrderPageObjects {
 
     //Установка времени аренды
     public void setRentTime(int i) {
+        assertTrue(driver.findElement(rentTimeField).isEnabled());
         driver.findElement(rentTimeField).click();
+
+        assertTrue(driver.findElements(rentTimeList).get(i).isEnabled());
         driver.findElements(rentTimeList).get(i).click();
     }
 
     //Выбор цветов самоката
     public void setScooterColor(String firstColor, String secondColor) {
         if (firstColor != null && firstColor.equals("black")) {
+            assertTrue(driver.findElement(scooterColorBlackCheckbox).isEnabled());
             driver.findElement(scooterColorBlackCheckbox).click();
         }
         if (secondColor != null && secondColor.equals("grey")) {
+            assertTrue(driver.findElement(scooterColorGreyCheckbox).isEnabled());
             driver.findElement(scooterColorGreyCheckbox).click();
         }
     }
@@ -157,7 +162,7 @@ public class OrderPageObjects {
     //Добавление комментария
     public void setComment(String comment) {
         if (comment != null) {
-            driver.findElement(commentField).isEnabled();
+            assertTrue(driver.findElement(commentField).isEnabled());
             driver.findElement(commentField).sendKeys(comment);
         }
     }

@@ -56,10 +56,9 @@ public class OrderScooterEndToEndPositiveTest {
         orderPage.waitForOrderConfirmationWindow(3);
         orderPage.pressConfirmButton();
 
-        orderPage.waitForOrderSuccessWindow(3);
-        String actualText = orderPage.getConfirmedOrderText();
+        assertTrue(orderPage.getConfirmedOrderWindow(3).isDisplayed());
 
-        assertTrue(orderPage.getConfirmedOrderWindow().isDisplayed());
+        String actualText = orderPage.getConfirmedOrderText();
         assertEquals("Заказ оформлен", actualText, "Текст успешного заказа не совпадает");
     }
 

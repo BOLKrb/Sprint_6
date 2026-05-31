@@ -78,7 +78,7 @@ public class OrderPageObjects {
     //Переменные для окна подтвержденного(успешного) заказа
 
     // Окно подтвреждённого заказа
-    private By confirmedOrderWindow = By.xpath("//div[contains(@class, 'Order_Modal__YZ-d3')]");
+    private By confirmedOrderWindow = By.xpath("//div[contains(@class, 'Order_Modal__YZ-d3') and .//div[contains(text(), 'Заказ оформлен')]]");
 
     // Текст окна подтверждённого заказа
     private By confirmedOrderText = By.xpath("//div[contains(@class, 'Order_ModalHeader') and text()='Заказ оформлен']");
@@ -193,20 +193,16 @@ public class OrderPageObjects {
 
     //Методы для окна подтверждённого(успешного) заказа
 
-
-    //Ожидание появления окна успешного заказа
-    public void waitForOrderSuccessWindow(int timeoutInSeconds) {
-        new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds))
-                .until(ExpectedConditions.visibilityOfElementLocated(confirmedOrderText));
-    }
-
     //Проверка содержимого окна успешного заказа
     public String getConfirmedOrderText() {
         String orderText = driver.findElement(confirmedOrderText).getText();
         return orderText.split("\n")[0];
     }
 
-    public WebElement getConfirmedOrderWindow() {
+    //Получение окна успешного заказа
+    public WebElement getConfirmedOrderWindow(int timeoutInSeconds) {
+        new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds))
+                .until(ExpectedConditions.visibilityOfElementLocated(confirmedOrderWindow));
         return driver.findElement(confirmedOrderWindow);
     }
 }

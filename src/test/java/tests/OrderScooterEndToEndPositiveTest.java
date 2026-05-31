@@ -5,9 +5,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import pages.MainPage.MainPageObjects;
 import pages.OrderPage.OrderPageObjects;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class OrderScooterEndToEndPositiveTest {
 
@@ -56,7 +57,10 @@ public class OrderScooterEndToEndPositiveTest {
         orderPage.pressConfirmButton();
 
         orderPage.waitForOrderSuccessWindow(3);
-        orderPage.checkConfirmedOrderText();
+        String actualText = orderPage.getConfirmedOrderText();
+
+        assertTrue(orderPage.getConfirmedOrderWindow().isDisplayed());
+        assertEquals("Заказ оформлен", actualText, "Текст успешного заказа не совпадает");
     }
 
     @AfterEach
